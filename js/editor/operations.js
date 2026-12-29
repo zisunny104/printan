@@ -68,6 +68,7 @@ export function bindPtanFileInput() {
 export function renderProjectName() {
     const name = state.project.meta.name || "未命名專案";
     els["project-name-text"].textContent = name;
+    els["btn-project-name"].setAttribute("aria-label", `${name}，重新命名專案`);
     els["project-name-text"].title = name; // 名稱太長被裁切時，滑鼠停留看得到完整名稱
 }
 
