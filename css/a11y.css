@@ -1,0 +1,25 @@
+/*
+ * Tocas UI 專案共用的無障礙樣式。
+ * 各倉庫放一份內容相同的檔案，要改時一起改，不在各頁面另外寫焦點樣式。
+ */
+
+/*
+ * 鍵盤焦點外框。Tocas 預設的焦點樣式很淡，鍵盤使用者看不出目前位置。
+ * :focus-visible 只在鍵盤操作時出現。顏色沿用 Tocas 灰階，配合黑白介面，深淺色自動對調；
+ * 離元件 2px，用留白和邊框區隔，並跟著元件圓角走。
+ * 畫布由各工具自行處理，不在此覆寫。
+ */
+html :is(a, button, input, select, textarea, summary, [tabindex]:not(canvas)):focus-visible {
+    outline: 2px solid var(--ts-gray-800);
+    outline-offset: 2px;
+}
+
+/* 外層容器會裁切的元件改往內畫，框才不會被削掉 */
+html :is(.ts-dropdown .item, .ts-tab .item, .ts-blankslate):focus-visible {
+    outline-offset: -2px;
+}
+
+/* 上傳區本身是直角，沿用外層虛線框的圓角 */
+html .ts-box > .ts-blankslate:focus-visible {
+    border-radius: inherit;
+}
