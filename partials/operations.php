@@ -27,7 +27,7 @@
                      Enter 確認、Esc 取消、blur 視同確認，互動邏輯見 operations.js bindProjectName() */ ?>
                 <div class="project-name-group">
                     <button type="button" class="ts-button is-small is-outlined is-start-icon" id="btn-project-name"
-                        aria-label="專案名稱，點擊重新命名" data-tooltip="點擊重新命名">
+                        data-tooltip="點擊重新命名">
                         <span class="ts-icon is-pen-icon" aria-hidden="true"></span>
                         <span class="project-name-text" id="project-name-text">未命名專案</span>
                     </button>

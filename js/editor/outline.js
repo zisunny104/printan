@@ -39,14 +39,14 @@ export function renderOutline() {
     if (focusKey && active?.dataset.rowKey === focusKey) active.focus({ preventScroll: true });
 }
 
-// 大綱是 listbox，列用 roving tabindex（只有一列在 Tab 順序內），方向鍵在列之間移動焦點
+// 大綱是 tree，列用 roving tabindex（只有一列在 Tab 順序內），方向鍵在列之間移動焦點
 function setOutlineRoving(active) {
     els["outline-list"].querySelectorAll(".outline-row").forEach((r) => { r.tabIndex = r === active ? 0 : -1; });
 }
 
 export function wireOutlineKeyboard() {
     const root = els["outline-list"];
-    root.setAttribute("role", "listbox");
+    root.setAttribute("role", "tree");
     root.setAttribute("aria-label", "版面結構");
     root.addEventListener("focusin", (e) => {
         const row = e.target.closest(".outline-row");
@@ -126,7 +126,7 @@ function buildPageRow(page, index, total, expanded) {
     row.className = "outline-row outline-page-row" + (isCurrent ? " is-current" : "");
     row.dataset.rowKey = `p:${page.id}`;
     row.dataset.pageId = page.id;
-    row.setAttribute("role", "option");
+    row.setAttribute("role", "treeitem");
     row.setAttribute("aria-level", "1");
     row.setAttribute("aria-selected", String(isCurrent));
     row.setAttribute("aria-expanded", String(expanded));
@@ -182,6 +182,9 @@ function buildEmptyPageRow() {
     const row = document.createElement("div");
     row.className = "outline-empty-page outline-indent-1 ts-text is-description is-small";
     row.textContent = "空白頁";
+    row.setAttribute("role", "treeitem");
+    row.setAttribute("aria-level", "2");
+    row.setAttribute("aria-disabled", "true");
     return row;
 }
 
@@ -284,7 +287,7 @@ function buildTargetHeader(label, target, depth, pageIndex) {
     const isTarget = isSameTarget(state.insertionTarget, target);
     if (isTarget) row.classList.add("is-target");
     row.dataset.rowKey = target ? `t:${target.rowId}:${target.colIndex}` : "t:root";
-    row.setAttribute("role", "option");
+    row.setAttribute("role", "treeitem");
     row.setAttribute("aria-level", String(depth + 1));
     row.setAttribute("aria-selected", String(isTarget));
     const icon = document.createElement("span");
@@ -340,7 +343,7 @@ function buildElementRow(el, depth, parentKey, pageIndex, isContainer, expanded)
     row.className = `outline-row outline-indent-${depth}`;
     row.dataset.elType = el.type;
     row.dataset.rowKey = el.id;
-    row.setAttribute("role", "option");
+    row.setAttribute("role", "treeitem");
     row.setAttribute("aria-level", String(depth + 1));
     const selected = isCurrentPage && getSelectedIds().includes(el.id);
     row.setAttribute("aria-selected", String(selected));
