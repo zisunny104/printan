@@ -1,6 +1,7 @@
 /*
  * Tocas UI 專案共用的無障礙樣式。
- * 各倉庫放一份內容相同的檔案，要改時一起改，不在各頁面另外寫焦點樣式。
+ * 依 WCAG 2.2 AA，只補 Tocas 不足的焦點外框；Tocas 的顏色與邊框不覆寫，圓角只有上傳區例外。
+ * 各倉庫放一份內容相同的檔案，要改時一起改。工具要調整時只設 --a11y-outline、--a11y-offset、--a11y-halo，不另寫外框。
  */
 
 /*
@@ -10,19 +11,25 @@
  * 畫布由各工具自行處理，不在此覆寫。
  */
 html :is(a, button, input, select, textarea, summary, [tabindex]:not(canvas)):focus-visible {
-    outline: 2px solid var(--ts-gray-800);
-    outline-offset: 2px;
+    outline: var(--a11y-outline, 2px solid var(--ts-gray-800));
+    outline-offset: var(--a11y-offset, 2px);
     /* 由內到外：2px 留白、框線、淡灰光暈。全用中性色，換主色調也不受影響 */
-    box-shadow: 0 0 0 2px var(--ts-gray-50), 0 0 0 8px color-mix(in srgb, var(--ts-gray-800) 16%, transparent);
+    box-shadow: var(--a11y-halo, 0 0 0 2px var(--ts-gray-50), 0 0 0 8px color-mix(in srgb, var(--ts-gray-800) 16%, transparent));
 }
 
 /* 外層容器會裁切的元件改往內畫，框才不會被削掉 */
-html :is(.ts-dropdown .item, .ts-tab .item, .ts-blankslate):focus-visible {
-    outline-offset: -2px;
-    box-shadow: none;
+html :where(.ts-dropdown .item, .ts-tab .item, .ts-blankslate):focus-visible {
+    --a11y-offset: -2px;
+    --a11y-halo: none;
 }
 
 /* 上傳區本身是直角，沿用外層虛線框的圓角 */
 html .ts-box > .ts-blankslate:focus-visible {
     border-radius: inherit;
+}
+
+/* 相連的按鈕組：聚焦的那顆浮到上層，框才不會被旁邊蓋住 */
+html .ts-buttons > :focus-visible {
+    position: relative;
+    z-index: 1;
 }
