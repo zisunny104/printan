@@ -306,7 +306,7 @@ body {
     }
 
     .col-resizer:focus-visible {
-        outline: 2px solid var(--ts-primary-600, #2563eb);
+        outline: 2px solid var(--ts-gray-500);
         outline-offset: -2px;
     }
 }
@@ -1597,7 +1597,7 @@ body {
 }
 
 .gradient-range-thumb:focus-visible {
-    outline: 2px solid var(--ts-primary-700);
+    outline: 2px solid var(--ts-gray-500);
     outline-offset: 2px;
 }
 

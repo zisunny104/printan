@@ -12,11 +12,14 @@
 html :is(a, button, input, select, textarea, summary, [tabindex]:not(canvas)):focus-visible {
     outline: 2px solid var(--ts-gray-800);
     outline-offset: 2px;
+    /* 由內到外：2px 留白、框線、淡灰光暈。全用中性色，換主色調也不受影響 */
+    box-shadow: 0 0 0 2px var(--ts-gray-50), 0 0 0 8px color-mix(in srgb, var(--ts-gray-800) 16%, transparent);
 }
 
 /* 外層容器會裁切的元件改往內畫，框才不會被削掉 */
 html :is(.ts-dropdown .item, .ts-tab .item, .ts-blankslate):focus-visible {
     outline-offset: -2px;
+    box-shadow: none;
 }
 
 /* 上傳區本身是直角，沿用外層虛線框的圓角 */
