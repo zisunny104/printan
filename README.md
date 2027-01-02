@@ -106,7 +106,7 @@
 
 ---
 
-**版本**：0.3.9
+**版本**：0.3.10
 **作者**：Tokas (Xiang-zi Xie)
 **專案**：KoiLiSu 開利手
 **網址**：https://toka.dev/koilisu/printan
