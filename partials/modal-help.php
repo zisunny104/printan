@@ -10,7 +10,7 @@
                 </div>
             </div>
             <div class="ts-tab is-dense is-segmented help-tabs" role="tablist"></div>
-            <div class="ts-content help-body">
+            <div class="ts-content help-body" tabindex="0">
                 <div class="ts-text is-description">載入中…</div>
             </div>
             <div class="ts-divider"></div>
